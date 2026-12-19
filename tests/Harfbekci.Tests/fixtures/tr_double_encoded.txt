@@ -1,0 +1,5 @@
+Ã…Å¾irketin yazÃ„Â±lÃ„Â±m ekibi gÃƒÂ¼ncellemeyi ÃƒÂ§arÃ…Å¸amba gÃƒÂ¼nÃƒÂ¼ yayÃ„Â±nladÃ„Â±.
+Ã„Â°stanbul ofisindeki ÃƒÂ¶Ã„Å¸renciler Ã„Â±lÃ„Â±k ÃƒÂ§ay iÃƒÂ§ip Ã…Å¸ÃƒÂ¼pheli testleri inceledi.
+KullanÃ„Â±cÃ„Â± ayarlarÃ„Â± deÃ„Å¸iÃ…Å¸tiÃ„Å¸inde uygulama yeniden baÃ…Å¸latÃ„Â±lmalÃ„Â±dÃ„Â±r.
+Ãƒâ€“lÃƒÂ§ÃƒÂ¼m sonuÃƒÂ§larÃ„Â±: aÃ„Å¸Ã„Â±r, Ã„Â±lgÃ„Â±n, ÃƒÂ¼Ã…Å¸ÃƒÂ¼mÃƒÂ¼Ã…Å¸ gÃƒÂ¶ÃƒÂ§men kuÃ…Å¸lar, Ãƒâ€¡aÃ„Å¸rÃ„Â± ve IÃ…Å¸Ã„Â±l.
+Hata mesajÃ„Â±: GeÃƒÂ§ersiz Ã…Å¸ifre girildi, lÃƒÂ¼tfen tekrar deneyiniz.

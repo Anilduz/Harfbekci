@@ -1,0 +1,5 @@
+Åžirketin yazÄ±lÄ±m ekibi gÃ¼ncellemeyi Ã§arÅŸamba gÃ¼nÃ¼ yayÄ±nladÄ±.
+Ä°stanbul ofisindeki Ã¶ÄŸrenciler Ä±lÄ±k Ã§ay iÃ§ip ÅŸÃ¼pheli testleri inceledi.
+KullanÄ±cÄ± ayarlarÄ± deÄŸiÅŸtiÄŸinde uygulama yeniden baÅŸlatÄ±lmalÄ±dÄ±r.
+Ã–lÃ§Ã¼m sonuÃ§larÄ±: aÄŸÄ±r, Ä±lgÄ±n, Ã¼ÅŸÃ¼mÃ¼ÅŸ gÃ¶Ã§men kuÅŸlar, Ã‡aÄŸrÄ± ve IÅŸÄ±l.
+Hata mesajÄ±: GeÃ§ersiz ÅŸifre girildi, lÃ¼tfen tekrar deneyiniz.

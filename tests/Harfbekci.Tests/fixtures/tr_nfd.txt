@@ -1,0 +1,5 @@
+Şirketin yazılım ekibi güncellemeyi çarşamba günü yayınladı.
+İstanbul ofisindeki öğrenciler ılık çay içip şüpheli testleri inceledi.
+Kullanıcı ayarları değiştiğinde uygulama yeniden başlatılmalıdır.
+Ölçüm sonuçları: ağır, ılgın, üşümüş göçmen kuşlar, Çağrı ve Işıl.
+Hata mesajı: Geçersiz şifre girildi, lütfen tekrar deneyiniz.

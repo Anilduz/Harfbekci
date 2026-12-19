@@ -91,7 +91,9 @@ public static class Analyzer
         try
         {
             var body = snap.Bytes.AsSpan(snap.HasUtf8Bom ? 3 : 0);
-            return EncodingSupport.Strict(codePage).GetString(body);
+            var text = EncodingSupport.Strict(codePage).GetString(body);
+            // Windows code pages map undefined bytes to C1 controls; real text never contains those.
+            return text.Any(c => c is >= '\u0080' and <= '\u009F' || c < 0x20 && c is not ('\t' or '\r' or '\n' or '\f')) ? null : text;
         }
         catch (DecoderFallbackException)
         {

@@ -1,0 +1,5 @@
+┼Şirketin yaz─▒l─▒m ekibi g├╝ncellemeyi ├ğar┼şamba g├╝n├╝ yay─▒nlad─▒.
+─░stanbul ofisindeki ├Â─şrenciler ─▒l─▒k ├ğay i├ğip ┼ş├╝pheli testleri inceledi.
+Kullan─▒c─▒ ayarlar─▒ de─şi┼şti─şinde uygulama yeniden ba┼şlat─▒lmal─▒d─▒r.
+├ûl├ğ├╝m sonu├ğlar─▒: a─ş─▒r, ─▒lg─▒n, ├╝┼ş├╝m├╝┼ş g├Â├ğmen ku┼şlar, ├ça─şr─▒ ve I┼ş─▒l.
+Hata mesaj─▒: Ge├ğersiz ┼şifre girildi, l├╝tfen tekrar deneyiniz.
