@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Test fixtures contain deliberately broken encodings, BOMs and CRLF/LF mixes.
+# Git must never touch their bytes.
+tests/**/fixtures/** -text -diff

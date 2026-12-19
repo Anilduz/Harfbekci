@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Harfbekci.Cli/Harfbekci.Cli.csproj" />
+    <Project Path="src/Harfbekci.Core/Harfbekci.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Harfbekci.Tests/Harfbekci.Tests.csproj" />
+  </Folder>
+</Solution>

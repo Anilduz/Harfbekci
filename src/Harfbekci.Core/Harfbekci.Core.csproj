@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>Harfbekci.Core</PackageId>
+    <Description>Detects and repairs text corruption introduced by AI coding agents: UTF-8 mojibake (Windows-1252/1254, ISO-8859-9, OEM code pages), U+FFFD, invalid UTF-8, BOM and line-ending churn, NFD text. Turkish-aware.</Description>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Harfbekci.Tests" />
+  </ItemGroup>
+</Project>
