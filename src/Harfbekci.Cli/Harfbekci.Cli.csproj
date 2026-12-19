@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>harfbekci</AssemblyName>
+    <RootNamespace>Harfbekci.Cli</RootNamespace>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>harfbekci</ToolCommandName>
+    <PackageId>Harfbekci</PackageId>
+    <Description>Catches the mojibake, U+FFFD, BOM and CRLF/LF churn that AI coding agents leave in your files. Git-aware (flags only new corruption), Claude Code hook, pre-commit hook and GitHub Action with SARIF.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Harfbekci.Core\Harfbekci.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Harfbekci.Tests" />
+  </ItemGroup>
+</Project>
