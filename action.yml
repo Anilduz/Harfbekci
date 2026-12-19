@@ -1,0 +1,94 @@
+name: harfbekci
+description: Fail pull requests that introduce mojibake, U+FFFD, invalid UTF-8, BOM or line-ending churn (Turkish-aware).
+author: Anıl Düz
+branding:
+  icon: type
+  color: red
+
+inputs:
+  base:
+    description: Git ref to compare with. Defaults to the PR base commit, or the previous commit on push. Empty on other events = check every file.
+    required: false
+    default: ""
+  paths:
+    description: Space-separated paths to limit the check to.
+    required: false
+    default: ""
+  args:
+    description: Extra arguments for `harfbekci check`, e.g. --exclude "docs/**" --min-confidence 0.7
+    required: false
+    default: ""
+  sarif-file:
+    description: Where to write the SARIF report.
+    required: false
+    default: harfbekci.sarif
+  upload-sarif:
+    description: Upload the SARIF report to GitHub code scanning (needs security-events write permission).
+    required: false
+    default: "false"
+  fail-on-findings:
+    description: Fail the step when problems are found.
+    required: false
+    default: "true"
+  dotnet-version:
+    description: .NET SDK version used to build the tool.
+    required: false
+    default: 10.0.x
+
+outputs:
+  exit-code:
+    description: harfbekci exit code (0 clean, 1 problems, 2 error).
+    value: ${{ steps.check.outputs.exit-code }}
+  sarif-file:
+    description: Path of the SARIF report.
+    value: ${{ inputs.sarif-file }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: ${{ inputs.dotnet-version }}
+
+    - name: Build harfbekci
+      shell: bash
+      run: dotnet build "$GITHUB_ACTION_PATH/src/Harfbekci.Cli/Harfbekci.Cli.csproj" -c Release -o "$RUNNER_TEMP/harfbekci" --nologo -v quiet
+
+    - name: Check
+      id: check
+      shell: bash
+      env:
+        INPUT_BASE: ${{ inputs.base }}
+        INPUT_PATHS: ${{ inputs.paths }}
+        INPUT_ARGS: ${{ inputs.args }}
+        INPUT_SARIF: ${{ inputs.sarif-file }}
+        PR_BASE: ${{ github.event.pull_request.base.sha }}
+        PUSH_BEFORE: ${{ github.event.before }}
+      run: |
+        base="$INPUT_BASE"
+        if [ -z "$base" ] && [ -n "$PR_BASE" ]; then base="$PR_BASE"; fi
+        if [ -z "$base" ] && [ -n "$PUSH_BEFORE" ] && [ "$PUSH_BEFORE" != "0000000000000000000000000000000000000000" ]; then base="$PUSH_BEFORE"; fi
+        set -- check --sarif "$INPUT_SARIF"
+        if [ -n "$base" ]; then set -- "$@" --base "$base"; fi
+        # Word splitting is intended for paths and extra args.
+        eval "set -- \"\$@\" $INPUT_PATHS $INPUT_ARGS"
+        set +e
+        dotnet "$RUNNER_TEMP/harfbekci/harfbekci.dll" "$@"
+        code=$?
+        set -e
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+        if [ "$code" -eq 2 ]; then exit 2; fi
+
+    - name: Upload SARIF
+      if: always() && inputs.upload-sarif == 'true' && steps.check.outputs.exit-code != '2'
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: ${{ inputs.sarif-file }}
+        category: harfbekci
+
+    - name: Fail on findings
+      if: inputs.fail-on-findings == 'true' && steps.check.outputs.exit-code == '1'
+      shell: bash
+      run: |
+        echo "::error::harfbekci found encoding corruption. Run 'harfbekci restore --base <base> --write' locally."
+        exit 1

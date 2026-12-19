@@ -1,0 +1,22 @@
+# .github/workflows/harfbekci.yml - fail pull requests that introduce encoding corruption
+name: harfbekci
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  security-events: write # only needed for upload-sarif
+
+jobs:
+  encoding:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the base commit must be available
+
+      - uses: Anilduz/harfbekci@main
+        with:
+          upload-sarif: "true"
+          args: --exclude "tests/**/fixtures/**"

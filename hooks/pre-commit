@@ -1,0 +1,13 @@
+#!/bin/sh
+# harfbekci pre-commit hook: blocks commits that introduce mojibake, U+FFFD,
+# BOM changes or line-ending churn. Skip once with: git commit --no-verify
+#
+# Install: copy to .git/hooks/pre-commit (chmod +x) or run `harfbekci install pre-commit`.
+if command -v harfbekci >/dev/null 2>&1; then
+  harfbekci check --staged
+elif command -v dotnet >/dev/null 2>&1 && dotnet tool list -g 2>/dev/null | grep -qi '^harfbekci '; then
+  dotnet harfbekci check --staged
+else
+  echo "harfbekci not installed (dotnet tool install -g Harfbekci); skipping encoding check." >&2
+  exit 0
+fi

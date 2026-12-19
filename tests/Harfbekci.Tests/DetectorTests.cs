@@ -1,3 +1,4 @@
+// harfbekci-disable: this file contains mojibake samples on purpose.
 namespace Harfbekci.Tests;
 
 public class DetectorTests

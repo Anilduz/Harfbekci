@@ -91,7 +91,7 @@ def main():
     write("es_legit.txt", "¿Dónde está el niño? ¡Mañana! AÑO, ÑANDÚ y CAÑÓN.\n")
 
     # Binary content with a text-looking extension.
-    write("sample.dat", b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR" + "Ã¼Ä±".encode("utf-8") + b"\x00" * 32)
+    write("sample.dat", b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR" + "Ã¼Ä±".encode("utf-8") + b"\x00" * 32)  # harfbekci-ignore
 
     write("suppressed.md",
           "Bu satır normal.\n"

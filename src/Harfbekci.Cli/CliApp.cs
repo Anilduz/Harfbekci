@@ -387,7 +387,7 @@ internal static class CliApp
           harfbekci install pre-commit [--force]       install a git pre-commit hook
           harfbekci install claude [--settings <file>] add the hook to .claude/settings.json
           harfbekci wrap [--fix] -- <command...>       run an agent CLI, then check what it changed
-          harfbekci explain <text>                     decode a mojibake string, e.g. "gÃ¼zel"
+          harfbekci explain <text>                     decode a mojibake string
 
         Options:
           --staged                 only staged changes, compared with HEAD

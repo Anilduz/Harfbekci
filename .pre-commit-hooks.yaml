@@ -1,0 +1,9 @@
+# For https://pre-commit.com. Needs the tool on PATH: dotnet tool install -g Harfbekci
+- id: harfbekci
+  name: harfbekci (mojibake / BOM / line-ending check)
+  description: Blocks commits that introduce mojibake, U+FFFD, BOM changes or CRLF/LF churn.
+  entry: harfbekci check --staged
+  language: system
+  pass_filenames: false
+  always_run: true
+  stages: [pre-commit]

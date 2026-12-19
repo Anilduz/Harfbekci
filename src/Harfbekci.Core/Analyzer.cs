@@ -160,7 +160,7 @@ public static class Analyzer
         var i = 0;
         while (i < matches.Count)
         {
-            // Merge adjacent matches into one run: "ÃƒÂ¼" or "Ä±Ã§".
+            // Merge adjacent matches into one run: "ÃƒÂ¼" or "Ä±Ã§". harfbekci-ignore
             var start = matches[i].Index;
             var end = matches[i].Index + matches[i].Length;
             var confidence = matches[i].Confidence;
